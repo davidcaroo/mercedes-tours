@@ -107,7 +107,7 @@ h1 {
   font-size: clamp(2.6rem, 5.6vw, 5rem);
   font-weight: 800; font-stretch: 68%; text-transform: uppercase; letter-spacing: -0.015em; line-height: 0.95;
 }
-h1 em { display: block; font-weight: 500; font-stretch: 85%; text-transform: none; color: var(--magenta); letter-spacing: -0.02em; margin-top: 0.35rem; font-size: 0.72em; line-height: 1.05; }
+h1 em { display: block; font-weight: 500; font-stretch: 85%; text-transform: none; color: var(--tinta-2); letter-spacing: -0.02em; margin-top: 0.35rem; font-size: 0.72em; line-height: 1.05; }
 .entrada { max-width: 46ch; color: var(--tinta-2); margin: 1.25rem 0 1.75rem; }
 
 .planificador {
@@ -117,7 +117,7 @@ h1 em { display: block; font-weight: 500; font-stretch: 85%; text-transform: non
 }
 .campo { display: grid; gap: 0.3rem; }
 .campo-tour, .ficha, .error, .planificador .btn, .nota { grid-column: 1 / -1; }
-label { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-stretch: 85%; }
+label { font-size: 0.9375rem; font-weight: 700; }
 select, input {
   font: inherit; color: var(--tinta); min-height: 48px; width: 100%;
   padding: 0.55rem 0.8rem; border: 1.5px solid #9fb2c4; border-radius: var(--radio); background: var(--mar);
@@ -193,7 +193,7 @@ input[aria-invalid="true"] { border-color: var(--magenta); }
 }
 .cartela img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity 0.35s var(--sal), filter 0.35s var(--sal); }
 .cartela.cambiando img { opacity: 0; filter: blur(6px); }
-.cartela figcaption { font-size: 0.8125rem; font-weight: 700; font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.4rem 0.1rem 0.5rem; line-height: 1.2; }
+.cartela figcaption { font-size: 0.875rem; font-weight: 700; font-stretch: 85%; padding: 0.4rem 0.1rem 0.5rem; line-height: 1.2; }
 .carta-pie { margin: 0.9rem 0 0; font-size: 0.8125rem; font-style: italic; color: var(--tinta-2); text-align: right; }
 
 /* ----- Secciones ----- */
@@ -203,7 +203,7 @@ section:not(.portada) { padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1rem, 4vw, 3re
 
 .rutas { border-top: 1px solid var(--tinta); background: #fff; }
 #catalogo { max-width: 1440px; margin: 0 auto; display: grid; gap: 3rem; }
-.grupo h3 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.12em; font-stretch: 80%; padding-bottom: 0.6rem; border-bottom: 2px solid var(--tinta); margin-bottom: 0.25rem; }
+.grupo h3 { font-size: 1.5rem; font-style: italic; font-weight: 600; padding-bottom: 0.6rem; border-bottom: 2px solid var(--tinta); margin-bottom: 0.25rem; }
 .grupo ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); column-gap: 3rem; }
 .tour {
   display: grid; grid-template-columns: 112px 1fr; gap: 1.1rem; align-items: start;
@@ -216,7 +216,7 @@ section:not(.portada) { padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1rem, 4vw, 3re
   background: var(--bajo-1);
 }
 .sin-foto b { width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1.5px solid var(--magenta); color: var(--magenta); }
-.tour h4 { font-size: 1.55rem; font-weight: 800; font-stretch: 72%; text-transform: uppercase; margin: 0.35rem 0 0.4rem; }
+.tour h4 { font-size: 1.5rem; font-weight: 800; font-stretch: 78%; margin: 0.3rem 0 0.6rem; }
 .tour-lugar { margin: 0; font-size: 0.875rem; color: var(--tinta-2); }
 .tour-nota { margin: 0 0 0.4rem; font-style: italic; }
 .tour-datos { margin: 0 0 0.9rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
@@ -224,12 +224,42 @@ section:not(.portada) { padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1rem, 4vw, 3re
 .tour.elegido h4 { color: var(--magenta); }
 .tour.elegido .btn { background: var(--magenta); border-color: var(--magenta); color: #fff; }
 
+/* ----- Sello Google (portada) ----- */
+.estrellas { width: 5.2em; height: 1.04em; fill: #e2a400; flex: none; }
+.sello-google {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem;
+  padding-top: 0.9rem; border-top: 1px solid var(--linea); text-decoration: none; font-size: 0.9375rem;
+}
+.sello-google:hover span:first-of-type { text-decoration: underline; text-decoration-color: var(--magenta); }
+.sello-google .rnt { margin-left: auto; color: var(--tinta-2); font-size: 0.875rem; }
+
+/* ----- Bitácora de reseñas ----- */
+.resenas { background: var(--mar); border-top: 1px solid var(--tinta); }
+.resenas-cabeza { max-width: 1440px; margin: 0 auto 3rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: end; }
+.resenas-cabeza p { grid-column: 1; margin: 0; display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; color: var(--tinta-2); max-width: 60ch; }
+.resenas-cabeza .btn { grid-column: 2; grid-row: 1 / span 2; }
+.destacada { max-width: 1440px; margin: 0 auto 3.5rem; padding: 0 0 3rem; border-bottom: 2px solid var(--tinta); }
+.destacada blockquote { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); }
+.destacada p { font-size: clamp(1.3rem, 2.2vw, 1.85rem); font-style: italic; font-weight: 450; line-height: 1.34; margin: 0; letter-spacing: -0.01em; }
+.destacada p + p { padding-top: clamp(0rem, 5vw, 4.5rem); }
+.destacada figcaption, .autor { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; color: var(--tinta-2); font-size: 0.9375rem; margin-top: 1.25rem; }
+.bitacora { list-style: none; margin: 0 auto; padding: 0; max-width: 1440px; columns: 3 300px; column-gap: 3rem; column-rule: 1px solid var(--linea); }
+.bitacora li { break-inside: avoid; padding: 0 0 2rem; margin-bottom: 2rem; border-bottom: 1px dashed rgba(15, 42, 71, 0.25); }
+.bitacora blockquote { margin: 0; }
+.bitacora blockquote p { margin: 0; max-width: 60ch; }
+.autor { margin: 0.9rem 0 0; font-size: 0.875rem; }
+.autor b, .destacada figcaption b { color: var(--tinta); }
+
 /* ----- Quién / cómo ----- */
 .como { background: var(--bajo-1); }
 .quien { max-width: 1100px; margin: 0 auto 4rem; display: grid; grid-template-columns: 220px 1fr; gap: 3rem; align-items: center; }
 .quien img { border-radius: 50%; box-shadow: 0 0 0 6px #fff, 0 20px 40px -24px rgba(15, 42, 71, 0.6); }
-blockquote { margin: 1.25rem 0 1rem; font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-style: italic; line-height: 1.4; max-width: 44ch; }
+.quien blockquote { margin: 1.25rem 0 1rem; font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-style: italic; line-height: 1.4; max-width: 44ch; }
 .firma { margin: 0; color: var(--tinta-2); }
+.oficina { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(15, 42, 71, 0.2); font-size: 0.9375rem; }
+.oficina p { margin: 0; }
+.abierto { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.55rem; border-radius: 999px; font-size: 0.8125rem; font-weight: 700; background: #fff; color: var(--tinta-2); border: 1px solid #9fb2c4; }
+.abierto.si { background: #e3f4e6; color: #1d6b34; border-color: #7cbf8a; }
 .estaciones {
   list-style: none; margin: 0 auto; padding: 0; max-width: 1100px; counter-reset: e;
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative;
@@ -240,7 +270,7 @@ blockquote { margin: 1.25rem 0 1rem; font-size: clamp(1.2rem, 2.2vw, 1.5rem); fo
   content: counter(e); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%;
   background: var(--magenta); color: #fff; font-weight: 800; margin-bottom: 1rem; position: relative;
 }
-.estaciones h3 { font-size: 1.35rem; font-weight: 800; font-stretch: 75%; text-transform: uppercase; margin-bottom: 0.4rem; }
+.estaciones h3 { font-size: 1.4rem; font-weight: 800; font-stretch: 78%; margin-bottom: 0.4rem; }
 .estaciones p { margin: 0; color: var(--tinta-2); }
 
 /* ----- Momentos (de noche) ----- */
@@ -255,10 +285,6 @@ blockquote { margin: 1.25rem 0 1rem; font-size: clamp(1.2rem, 2.2vw, 1.5rem); fo
 .tira li { scroll-snap-align: start; position: relative; }
 .tira img { width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 4px; }
 .tira span { position: absolute; left: 0.6rem; bottom: 0.6rem; background: rgba(11, 31, 54, 0.85); color: #fff; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
-.resenas-pendiente { max-width: 1440px; margin: 2.5rem auto 0; padding: 1.25rem 1.5rem; border: 1.5px dashed #5f7f9f; border-radius: 8px; }
-.resenas-pendiente h3 { font-size: 1.1rem; text-transform: uppercase; font-stretch: 80%; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
-.resenas-pendiente p { margin: 0; color: #b3c6d9; }
-.momentos .pendiente { color: #ff8cc6; }
 
 /* ----- Preguntas ----- */
 .preguntas { max-width: 860px; margin: 0 auto; }
@@ -300,6 +326,9 @@ details p { margin: 0 0 1.25rem; color: var(--tinta-2); max-width: 65ch; }
   background: var(--magenta); color: #fff; font-weight: 700; text-decoration: none; border-radius: 999px;
   box-shadow: 0 10px 24px -8px rgba(11, 31, 54, 0.6);
 }
+.wa-fija { transition: transform 0.35s var(--sal), opacity 0.35s var(--sal); }
+.plan-visible .wa-fija { transform: translateY(150%); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .wa-fija { transition: none; } }
 .wa-fija svg { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 
 /* ----- Responsive ----- */
@@ -310,7 +339,7 @@ details p { margin: 0 0 1.25rem; color: var(--tinta-2); max-width: 65ch; }
   .entrada { order: 2; margin: 0; }
   .carta { order: 3; }
   .planificador { order: 4; }
-  #mapa { max-height: 56vh; }
+  #mapa { height: min(124vw, 62vh); }
   .seccion-cabeza { grid-template-columns: 1fr; }
   .estaciones { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
   .estaciones::before { display: none; }
@@ -323,6 +352,11 @@ details p { margin: 0 0 1.25rem; color: var(--tinta-2); max-width: 65ch; }
   .quien img { width: 140px; height: 140px; }
   .estaciones { grid-template-columns: 1fr; }
   .pie { grid-template-columns: 1fr; padding-bottom: 6rem; }
+  .resenas-cabeza { grid-template-columns: 1fr; }
+  .resenas-cabeza .btn { grid-column: 1; grid-row: auto; justify-self: start; }
+  .destacada blockquote { grid-template-columns: 1fr; }
+  .destacada p + p { padding-top: 1rem; }
+  .oficina { grid-template-columns: 1fr; }
   .tour { grid-template-columns: 96px 1fr; }
   .tour img, .sin-foto { width: 96px; }
   .tira { grid-auto-columns: 62%; }

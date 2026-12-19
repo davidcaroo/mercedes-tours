@@ -14,6 +14,7 @@ const NEGOCIO = {
   grupos: [["mar", "Islas y playas"], ["bahia", "En la bahía"], ["tierra", "Por tierra"]],
   tours: [
     { id: "rosario",   nombre: "Islas del Rosario",    destino: "rosario",     grupo: "mar", foto: "rosario" },
+    { id: "cinco-islas",nombre: "Tour 5 islas",       destino: "rosario",     grupo: "mar", foto: null },
     { id: "tres-islas",nombre: "3 islas privadas",     destino: "rosario",     grupo: "mar", foto: "tres-islas", nota: "“Uno de los mejores tours que puedes hacer en Cartagena”" },
     { id: "ibiza",     nombre: "Ibiza Beach Club",     destino: "rosario",     grupo: "mar", foto: "ibiza" },
     { id: "buceo",     nombre: "Buceo profesional",    destino: "rosario",     grupo: "mar", foto: "buceo" },
@@ -84,14 +85,14 @@ if (typeof document !== "undefined") {
       <h3>${titulo}</h3>
       <ul>${NEGOCIO.tours.filter((t) => t.grupo === g).map((t) => {
         const d = NEGOCIO.destinos[t.destino];
-        const datos = [t.duracion || "Duración por confirmar", t.precio ? `desde ${textoPrecio(t.precio)} por persona` : "Precio por confirmar"];
+        const datos = [t.duracion, t.precio && `desde ${textoPrecio(t.precio)} por persona`].filter(Boolean);
         return `<li class="tour" data-tour="${t.id}">
           ${t.foto ? `<img src="img/${t.foto}.webp" alt="" loading="lazy" width="320" height="400">` : `<span class="sin-foto" aria-hidden="true"><b>${numero[t.destino]}</b></span>`}
           <div class="tour-texto">
-            <p class="tour-lugar"><span class="num" aria-hidden="true">${numero[t.destino]}</span><em>${d.nombre}</em> · ${d.via}</p>
+            <p class="tour-lugar"><span class="num" aria-hidden="true">${numero[t.destino]}</span><em>${d.nombre}.</em> ${d.via}</p>
             <h4>${t.nombre}</h4>
             ${t.nota ? `<p class="tour-nota">${t.nota}</p>` : ""}
-            <p class="tour-datos">${datos.join(" · ")}</p>
+            ${datos.length ? `<p class="tour-datos">${datos.join(", ")}</p>` : ""}
             <button type="button" class="btn btn-linea" data-elegir="${t.id}">Consultar este tour</button>
           </div>
         </li>`;
@@ -128,7 +129,7 @@ if (typeof document !== "undefined") {
     const t = porId[id];
     form.tour.value = id;
     const d = NEGOCIO.destinos[t.destino];
-    $("#ficha").innerHTML = `<span class="num" aria-hidden="true">${numero[t.destino]}</span> <em>${d.nombre}</em> · ${d.via}`;
+    $("#ficha").innerHTML = `<span class="num" aria-hidden="true">${numero[t.destino]}</span> <em>${d.nombre}.</em> ${d.via}`;
     const cartela = $(".cartela"), foto = t.foto;
     cartela.hidden = !foto;
     $("#cartela-texto").textContent = t.nombre;
@@ -178,6 +179,17 @@ if (typeof document !== "undefined") {
     const url = enlaceWa(mensaje({ tour: porId[form.tour.value], fecha, personas }));
     if (!window.open(url, "_blank")) location.href = url;
   });
+
+  // Oficina abierta ahora (hora de Cartagena). Lun-sáb 8:30-19:00, dom 9:00-18:00
+  const ahora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Bogota" }));
+  const min = ahora.getHours() * 60 + ahora.getMinutes();
+  const [abre, cierra] = ahora.getDay() === 0 ? [540, 1080] : [510, 1140];
+  const abierto = min >= abre && min < cierra;
+  $("#abierto").textContent = abierto ? "Abierto ahora" : "Cerrado ahora";
+  $("#abierto").classList.toggle("si", abierto);
+
+  // El botón fijo de WhatsApp se aparta cuando el planificador está a la vista
+  new IntersectionObserver(([e]) => document.body.classList.toggle("plan-visible", e.isIntersecting)).observe(form);
 
   elegir("rosario");
 }
