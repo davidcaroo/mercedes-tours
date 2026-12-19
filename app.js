@@ -13,21 +13,21 @@ const NEGOCIO = {
   },
   grupos: [["mar", "Islas y playas"], ["bahia", "En la bahía"], ["tierra", "Por tierra"]],
   tours: [
-    { id: "rosario",   nombre: "Islas del Rosario",    destino: "rosario",     grupo: "mar", foto: "rosario" },
-    { id: "cinco-islas",nombre: "Tour 5 islas",       destino: "rosario",     grupo: "mar", foto: null },
-    { id: "tres-islas",nombre: "3 islas privadas",     destino: "rosario",     grupo: "mar", foto: "tres-islas", nota: "“Uno de los mejores tours que puedes hacer en Cartagena”" },
-    { id: "ibiza",     nombre: "Ibiza Beach Club",     destino: "rosario",     grupo: "mar", foto: "ibiza" },
-    { id: "buceo",     nombre: "Buceo profesional",    destino: "rosario",     grupo: "mar", foto: "buceo" },
-    { id: "palma",     nombre: "Isla Palma",           destino: "palma",       grupo: "mar", foto: "isla-palma" },
-    { id: "baru",      nombre: "Barú y Playa Blanca",  destino: "baru",        grupo: "mar", foto: "baru" },
-    { id: "tranquila", nombre: "Playa Tranquila",      destino: "baru",        grupo: "mar", foto: null },
-    { id: "tierrabomba",nombre: "Isla Tierra Bomba",   destino: "tierrabomba", grupo: "mar", foto: "tierra-bomba" },
-    { id: "palmarito", nombre: "Palmarito Beach",      destino: "tierrabomba", grupo: "mar", foto: "palmarito" },
-    { id: "noche",     nombre: "Noche Blanca en barco",destino: "bahia",       grupo: "bahia", foto: "noche-blanca" },
-    { id: "bahia",     nombre: "Tour por la bahía y atardecer", destino: "bahia", grupo: "bahia", foto: null },
-    { id: "totumo",    nombre: "Volcán del Totumo",    destino: "totumo",      grupo: "tierra", foto: "totumo" },
-    { id: "aviario",   nombre: "Aviario Nacional",     destino: "aviario",     grupo: "tierra", foto: "aviario" },
-  ].map((t) => ({ precio: null, duracion: null, ...t })),
+    { id: "rosario",    nombre: "Islas del Rosario",    destino: "rosario",     grupo: "mar", fotos: ["rosario"], desc: "Archipiélago de agua clara frente a Cartagena, dentro del Parque Nacional Natural Corales del Rosario y San Bernardo. Un día de playa y mar turquesa." },
+    { id: "cinco-islas",nombre: "Tour 5 islas",         destino: "rosario",     grupo: "mar", fotos: [], desc: "Recorrido en lancha por varias islas del archipiélago del Rosario en un mismo día." },
+    { id: "tres-islas", nombre: "3 islas privadas",     destino: "rosario",     grupo: "mar", fotos: ["tres-islas"], nota: "“Uno de los mejores tours que puedes hacer en Cartagena”", desc: "Recorrido por tres islas privadas del Rosario, con paradas para bañarte y descansar." },
+    { id: "ibiza",      nombre: "Ibiza Beach Club",     destino: "rosario",     grupo: "mar", fotos: ["ibiza"], desc: "Día de club de playa en las Islas del Rosario, con el mar turquesa al frente." },
+    { id: "buceo",      nombre: "Buceo profesional",    destino: "rosario",     grupo: "mar", fotos: ["buceo"], desc: "Inmersiones en los arrecifes del Parque Corales del Rosario." },
+    { id: "palma",      nombre: "Isla Palma",           destino: "palma",       grupo: "mar", fotos: ["isla-palma", "isla-palma-3"], desc: "Isla del archipiélago de San Bernardo, más lejos de la ciudad: arena blanca y agua quieta." },
+    { id: "baru",       nombre: "Barú y Playa Blanca",  destino: "baru",        grupo: "mar", fotos: ["baru-2", "baru"], desc: "Península al sur de Cartagena con Playa Blanca, arena clara y agua turquesa." },
+    { id: "tranquila",  nombre: "Playa Tranquila",      destino: "baru",        grupo: "mar", fotos: ["playa-tranquila"], desc: "Playa de Barú más calmada que Playa Blanca, para un día sin afán." },
+    { id: "tierrabomba",nombre: "Isla Tierra Bomba",    destino: "tierrabomba", grupo: "mar", fotos: ["tierra-bomba"], desc: "La isla más cercana a la ciudad, a pocos minutos en lancha." },
+    { id: "palmarito",  nombre: "Palmarito Beach",      destino: "tierrabomba", grupo: "mar", fotos: ["palmarito"], desc: "Club de playa en Tierra Bomba con vista a los edificios de Bocagrande." },
+    { id: "noche",      nombre: "Noche Blanca en barco",destino: "bahia",       grupo: "bahia", fotos: ["noche-blanca"], desc: "Salida de noche en barco por la bahía, con la ciudad iluminada. Se va vestido de blanco." },
+    { id: "bahia",      nombre: "Tour por la bahía y atardecer", destino: "bahia", grupo: "bahia", fotos: ["bahia-tour"], desc: "Paseo en barco por la bahía de Cartagena cuando cae la tarde." },
+    { id: "totumo",     nombre: "Volcán del Totumo",    destino: "totumo",      grupo: "tierra", fotos: ["totumo"], desc: "Volcán de lodo al norte de Cartagena: te bañas en el lodo y luego te lavas en la ciénaga." },
+    { id: "aviario",    nombre: "Aviario Nacional",     destino: "aviario",     grupo: "tierra", fotos: ["aviario"], desc: "Parque de aves en Barú para recorrer a pie." },
+  ].map((t) => ({ precio: null, duracion: null, foto: t.fotos[0] || null, ...t })),
 };
 
 const textoPrecio = (n) => "$" + String(n).replace(/\B(?=(\d{3})+$)/g, ".");
@@ -87,13 +87,13 @@ if (typeof document !== "undefined") {
         const d = NEGOCIO.destinos[t.destino];
         const datos = [t.duracion, t.precio && `desde ${textoPrecio(t.precio)} por persona`].filter(Boolean);
         return `<li class="tour" data-tour="${t.id}">
-          ${t.foto ? `<img src="img/${t.foto}.webp" alt="" loading="lazy" width="320" height="400">` : `<span class="sin-foto" aria-hidden="true"><b>${numero[t.destino]}</b></span>`}
+          <button type="button" class="tour-foto" data-ficha="${t.id}" aria-label="Ver fotos y detalles de ${t.nombre}">${t.foto ? `<img src="img/${t.foto}.webp" alt="" loading="lazy" width="320" height="400">` : `<span class="sin-foto"><b>${numero[t.destino]}</b></span>`}</button>
           <div class="tour-texto">
             <p class="tour-lugar"><span class="num" aria-hidden="true">${numero[t.destino]}</span><em>${d.nombre}.</em> ${d.via}</p>
             <h4>${t.nombre}</h4>
             ${t.nota ? `<p class="tour-nota">${t.nota}</p>` : ""}
             ${datos.length ? `<p class="tour-datos">${datos.join(", ")}</p>` : ""}
-            <button type="button" class="btn btn-linea" data-elegir="${t.id}">Consultar este tour</button>
+            <p class="tour-acciones"><button type="button" class="btn btn-linea" data-ficha="${t.id}">Ver fotos y detalles</button><button type="button" class="btn-texto" data-elegir="${t.id}">Consultar este tour</button></p>
           </div>
         </li>`;
       }).join("")}</ul>
@@ -148,12 +148,50 @@ if (typeof document !== "undefined") {
     const p = e.target.closest(".pin");
     if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); desdePin(p); }
   });
-  $("#catalogo").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-elegir]");
-    if (!b) return;
-    elegir(b.dataset.elegir);
+  const irAlPlan = (id) => {
+    elegir(id);
     form.scrollIntoView({ behavior: quieto.matches ? "auto" : "smooth", block: "center" });
     form.fecha.focus({ preventScroll: true });
+  };
+
+  // ----- Ficha del tour (dialog nativo) -----
+  const ficha = $("#ficha-tour"), carrusel = $("#ficha-carrusel");
+  function abrirFicha(id) {
+    const t = porId[id], d = NEGOCIO.destinos[t.destino];
+    ficha.dataset.tour = id;
+    carrusel.innerHTML = t.fotos.length
+      ? t.fotos.map((f, i) => `<li><img src="img/${f}.webp" alt="${t.nombre}, foto ${i + 1} de ${t.fotos.length}"></li>`).join("")
+      : `<li class="sin-foto"><b>${numero[t.destino]}</b></li>`;
+    carrusel.scrollLeft = 0;
+    ficha.classList.toggle("una-foto", t.fotos.length < 2);
+    $("#ficha-contador").textContent = `1 de ${t.fotos.length}`;
+    $("#ficha-lugar").innerHTML = `<span class="num" aria-hidden="true">${numero[t.destino]}</span><em>${d.nombre}.</em> ${d.via}`;
+    $("#ficha-nombre").textContent = t.nombre;
+    $("#ficha-desc").textContent = t.desc;
+    $("#ficha-duracion").textContent = t.duracion || "Te la confirmamos por WhatsApp";
+    $("#ficha-precio").textContent = t.precio ? `Desde ${textoPrecio(t.precio)} por persona` : "Te lo confirmamos según fecha y grupo";
+    $("#ficha-wa").href = enlaceWa(`Hola, Mercedes Tour Cartagena. Quiero información del tour *${t.nombre}*. ¿Me confirman precio, horario y disponibilidad?`);
+    ficha.showModal();
+  }
+  const pasoCarrusel = (dir) => carrusel.scrollBy({ left: dir * carrusel.clientWidth, behavior: quieto.matches ? "auto" : "smooth" });
+  carrusel.addEventListener("scroll", () => {
+    $("#ficha-contador").textContent = `${Math.round(carrusel.scrollLeft / carrusel.clientWidth) + 1} de ${carrusel.children.length}`;
+  }, { passive: true });
+  ficha.addEventListener("click", (e) => {
+    if (e.target === ficha || e.target.closest("[data-cerrar]")) return ficha.close();
+    const paso = e.target.closest("[data-carrusel]");
+    if (paso) return pasoCarrusel(+paso.dataset.carrusel);
+    if (e.target.closest("[data-planear]")) { ficha.close(); irAlPlan(ficha.dataset.tour); }
+  });
+  ficha.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") pasoCarrusel(e.key === "ArrowRight" ? 1 : -1);
+  });
+
+  $("#catalogo").addEventListener("click", (e) => {
+    const f = e.target.closest("[data-ficha]");
+    if (f) return abrirFicha(f.dataset.ficha);
+    const b = e.target.closest("[data-elegir]");
+    if (b) irAlPlan(b.dataset.elegir);
   });
 
   form.addEventListener("click", (e) => {

@@ -24,6 +24,7 @@
     <a href="#rutas">Tours</a>
     <a href="#como">Cómo reservar</a>
     <a href="#preguntas">Preguntas</a>
+    <a href="galeria.html">Galería</a>
   </nav>
   <a class="btn btn-linea wa-directo" href="#" data-wa>WhatsApp</a>
 </header>
@@ -204,6 +205,7 @@
       <li><img src="img/tres-islas.webp" alt="Cliente sonriendo en la piscina de un club de playa" loading="lazy" width="640" height="1138"><span>3 islas privadas</span></li>
       <li><img src="img/palmarito.webp" alt="Muelle con luces colgantes y la ciudad al fondo" loading="lazy" width="640" height="1136"><span>Palmarito Beach</span></li>
     </ul>
+    <p class="ver-galeria"><a class="btn btn-claro" href="galeria.html">Ver la galería completa</a></p>
   </section>
 
   <section id="preguntas" class="preguntas" aria-labelledby="preguntas-titulo">
@@ -247,6 +249,7 @@
   </div>
   <ul class="pie-enlaces">
     <li><a href="#" data-wa>WhatsApp 305 937 5352</a></li>
+    <li><a href="galeria.html">Galería de fotos</a></li>
     <li><a href="https://www.instagram.com/mercedestours_cartagena/" rel="noopener" target="_blank">Instagram @mercedestours_cartagena</a></li>
   </ul>
   <p class="credito">Desarrollado por <a href="https://wa.me/573232231834" rel="noopener" target="_blank">David Caro</a></p>
@@ -256,6 +259,31 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.6-2.2-1.1-1 .9a5 5 0 0 1-2.7-2.7l.9-1-1.1-2.2z"/></svg>
   <span>Escríbenos por WhatsApp</span>
 </a>
+
+<dialog id="ficha-tour" class="ficha-tour" aria-labelledby="ficha-nombre">
+  <div class="ficha-fotos">
+    <ul id="ficha-carrusel" class="carrusel" tabindex="0" aria-label="Fotos del tour"></ul>
+    <div class="carrusel-nav">
+      <button type="button" data-carrusel="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="ficha-contador" aria-live="polite"></span>
+      <button type="button" data-carrusel="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="ficha-texto">
+    <button type="button" class="cerrar" data-cerrar aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p id="ficha-lugar" class="tour-lugar"></p>
+    <h2 id="ficha-nombre"></h2>
+    <p id="ficha-desc" class="ficha-desc"></p>
+    <dl class="ficha-datos">
+      <div><dt>Duración</dt><dd id="ficha-duracion"></dd></div>
+      <div><dt>Precio</dt><dd id="ficha-precio"></dd></div>
+    </dl>
+    <div class="ficha-acciones">
+      <a id="ficha-wa" class="btn btn-zarpe" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.6-2.2-1.1-1 .9a5 5 0 0 1-2.7-2.7l.9-1-1.1-2.2z"/></svg>Consultar por WhatsApp</a>
+      <button type="button" class="btn btn-linea" data-planear>Elegir fecha y personas</button>
+    </div>
+  </div>
+</dialog>
 
 <script src="app.js"></script>
 </body>
