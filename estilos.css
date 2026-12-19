@@ -140,7 +140,7 @@ input[aria-invalid="true"] { border-color: var(--magenta); }
 
 .num {
   display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%;
-  border: 1.5px solid var(--magenta); color: var(--magenta); font-weight: 800; font-style: normal; font-size: 0.8em;
+  border: 1.5px solid var(--magenta); color: var(--magenta); font-weight: 800; font-style: normal; font-size: max(0.75rem, 0.8em);
   vertical-align: 0.1em; font-variant-numeric: tabular-nums;
 }
 
@@ -161,9 +161,9 @@ input[aria-invalid="true"] { border-color: var(--magenta); }
 .rotulos text { fill: var(--tinta); }
 .agua { font-style: italic; font-size: 17px; font-weight: 500; fill: var(--tinta-2) !important; letter-spacing: 0.04em; }
 .agua.grande { font-size: 30px; letter-spacing: 0.12em; }
-.agua.chico, .tierra-rot.chico { font-size: 13px; }
+.agua.chico, .tierra-rot.chico { font-size: 14px; }
 .tierra-rot { font-weight: 800; font-stretch: 70%; font-size: 17px; letter-spacing: 0.14em; }
-.sondeo { font-size: 13px; font-style: italic; fill: #5a6f88 !important; }
+.sondeo { font-size: 14px; font-style: italic; fill: #5a6f88 !important; }
 .rosa circle { fill: none; stroke: var(--tinta); stroke-width: 1; opacity: 0.5; }
 .rosa path { fill: var(--mar); stroke: var(--tinta); stroke-width: 1; }
 .rosa .relleno { fill: var(--magenta); stroke: none; }
@@ -176,12 +176,12 @@ input[aria-invalid="true"] { border-color: var(--magenta); }
 .lancha { fill: var(--magenta); stroke: #fff; stroke-width: 1.2; }
 .muelle circle { fill: var(--tinta); }
 .muelle path { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; }
-.muelle text { font-size: 12px; font-weight: 700; fill: var(--tinta); paint-order: stroke; stroke: var(--mar); stroke-width: 4px; }
+.muelle text { font-size: 14px; font-weight: 700; fill: var(--tinta); paint-order: stroke; stroke: var(--mar); stroke-width: 4px; }
 
 .pin { cursor: pointer; outline: none; }
 .pin-aro { fill: rgba(244, 249, 251, 0.85); stroke: var(--magenta); stroke-width: 1.5; transition: r 0.3s var(--sal); }
 .pin-fondo { fill: #fff; stroke: var(--magenta); stroke-width: 1.5; transition: fill 0.25s var(--sal); }
-.pin text { text-anchor: middle; font-size: 12px; font-weight: 800; fill: var(--magenta); pointer-events: none; }
+.pin text { text-anchor: middle; font-size: 14px; font-weight: 800; fill: var(--magenta); pointer-events: none; }
 .pin:hover .pin-aro, .pin:focus-visible .pin-aro { r: 19; }
 .pin:focus-visible .pin-aro { stroke-width: 3; }
 .pin.activo .pin-fondo { fill: var(--magenta); }
@@ -362,7 +362,7 @@ details p { margin: 0 0 1.25rem; color: var(--tinta-2); max-width: 65ch; }
   .tira { grid-auto-columns: 62%; }
   .carta-pie { text-align: left; }
   .cartela { width: 92px; right: 10px; bottom: 2.6rem; padding: 4px 4px 0; }
-  .cartela figcaption { font-size: 0.6875rem; padding: 0.3rem 0 0.4rem; }
+  .cartela figcaption { font-size: 0.75rem; padding: 0.3rem 0 0.4rem; }
   .rosa { display: none; }
 }
 @media (max-width: 380px) {
