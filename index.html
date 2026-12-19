@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercedes Tour Cartagena · Tours a islas, bahía y Totumo</title>
+<meta name="description" content="Tours en Cartagena de Indias: Islas del Rosario, Barú, Isla Palma, Tierra Bomba, Noche Blanca en barco y Volcán del Totumo. Reserva por WhatsApp. RNT 260521.">
+<meta name="theme-color" content="#0f2a47">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#planificador">Ir a reservar</a>
+<p class="aviso-demo">Propuesta de diseño para Mercedes Tour Cartagena. Precios, horarios y reseñas por confirmar.</p>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Mercedes Tour Cartagena, inicio">
+    <img src="img/logo.webp" alt="" width="44" height="44">
+    <span>Mercedes Tour<em>Cartagena</em></span>
+  </a>
+  <nav aria-label="Secciones">
+    <a href="#rutas">Tours</a>
+    <a href="#como">Cómo reservar</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="btn btn-linea wa-directo" href="#" data-wa>WhatsApp</a>
+</header>
+
+<main id="inicio">
+  <section class="portada">
+    <div class="portada-texto">
+      <h1>Escoge tu isla en la carta. <em>Nosotros te llevamos.</em></h1>
+      <p class="entrada">Islas del Rosario, Barú, Isla Palma, Tierra Bomba y la bahía de noche, saliendo desde Cartagena. Toca un destino, pon la fecha y nos escribes por WhatsApp con todo listo.</p>
+
+      <form id="planificador" class="planificador" novalidate>
+        <div class="campo campo-tour">
+          <label for="tour">Tour</label>
+          <select id="tour" name="tour"></select>
+        </div>
+        <div class="campo">
+          <label for="fecha">Fecha</label>
+          <input id="fecha" name="fecha" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="personas">Personas</label>
+          <div class="contador">
+            <button type="button" data-paso="-1" aria-label="Una persona menos">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg>
+            </button>
+            <input id="personas" name="personas" type="number" inputmode="numeric" min="1" max="40" value="2">
+            <button type="button" data-paso="1" aria-label="Una persona más">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="ficha" id="ficha" aria-live="polite"></p>
+        <p class="error" id="error-fecha" role="alert"></p>
+        <button class="btn btn-zarpe" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.6-2.2-1.1-1 .9a5 5 0 0 1-2.7-2.7l.9-1-1.1-2.2z"/></svg>
+          Consultar por WhatsApp
+        </button>
+        <p class="nota">Te respondemos con precio y cupo; no pagas nada todavía. Agencia con <strong>RNT 260521</strong>.</p>
+      </form>
+    </div>
+
+    <figure class="carta" aria-labelledby="carta-titulo">
+      <figcaption id="carta-titulo" class="sr">Carta de la bahía de Cartagena con los destinos de los tours. Elige un destino para ver su ruta.</figcaption>
+      <svg id="mapa" viewBox="0 0 600 760" role="group" aria-label="Carta de destinos">
+        <defs>
+          <pattern id="reticula" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M60 0H0V60" fill="none" class="reticula"/>
+          </pattern>
+        </defs>
+        <rect width="600" height="760" fill="url(#reticula)"/>
+
+        <g class="bajos" aria-hidden="true"></g>
+        <g class="tierra">
+          <path id="tierra-continente" d="M468 0C460 40 452 80 446 108c-8 10-20 18-14 32 6 12 18 14 28 24 14 18 20 46 22 76 2 40-12 66-6 100 6 30 26 52 50 70 26 18 50 26 74 30V0z"/>
+          <path id="tierra-bocagrande" d="M436 168c-12 26-26 52-34 78-2 8 6 10 11 4 12-24 24-50 34-76z"/>
+          <path id="tierra-bomba" d="M332 212c28-10 52 2 60 26 8 30-10 62-18 92-6 22-28 26-38 8-18-30-30-74-22-100 4-14 10-22 18-26z"/>
+          <path id="tierra-baru" d="M506 392c-30 14-72 26-104 46-40 26-72 52-102 82-20 20-40 40-54 60-6 10 4 16 16 8 28-22 58-42 88-62 40-26 82-44 122-60 26-10 48-26 58-46-4-22-14-32-24-28z"/>
+          <path id="tierra-rosario" d="M148 576c8-6 20-4 22 6s-8 16-18 14-12-14-4-20zm42 12c6-4 14 0 13 7s-10 8-15 4-3-8 2-11zm-70 26c8-3 16 2 15 9s-11 8-16 3-6-9 1-12zm96 10c7-2 13 3 11 9s-10 6-13 1 0-8 2-10zm-50 24c5-3 12 0 11 6s-9 7-13 3-3-7 2-9z"/>
+        </g>
+        <g class="manglar" aria-hidden="true">
+          <path d="M476 196c8 30 10 60 4 92"/><path d="M500 410c-16 10-30 16-44 22"/>
+        </g>
+
+        <g class="rotulos" aria-hidden="true">
+          <text class="agua grande" x="70" y="300">Mar Caribe</text>
+          <text class="agua" x="452" y="330" transform="rotate(-78 452 330)">Bahía de Cartagena</text>
+          <text class="agua chico" x="318" y="390">Bocachica</text>
+          <text class="tierra-rot" x="500" y="96">CARTAGENA</text>
+          <text class="tierra-rot chico" x="486" y="112">DE INDIAS</text>
+          <text class="tierra-rot chico" x="318" y="280" transform="rotate(-74 318 280)">TIERRA BOMBA</text>
+          <text class="tierra-rot" x="372" y="512" transform="rotate(-33 372 512)">BARÚ</text>
+          <text class="agua" x="96" y="672">Islas del Rosario</text>
+          <text class="sondeo" x="210" y="150">32</text><text class="sondeo" x="250" y="210">27</text>
+          <text class="sondeo" x="180" y="420">41</text><text class="sondeo" x="260" y="430">18</text>
+          <text class="sondeo" x="90" y="520">46</text><text class="sondeo" x="380" y="400">9</text>
+          <text class="sondeo" x="300" y="640">22</text><text class="sondeo" x="420" y="230">7</text>
+        </g>
+
+        <g class="rosa" transform="translate(112 112)" aria-hidden="true">
+          <circle r="44"/><circle r="36"/>
+          <path d="M0-52L7 0 0 52-7 0z"/><path class="relleno" d="M0-52L7 0H-7z"/>
+          <path d="M-52 0L0-6 52 0 0 6z"/>
+          <text x="0" y="-60">N</text>
+        </g>
+
+        <g id="rutas-mapa" aria-hidden="true">
+          <path data-ruta="bahia" d="M446 152c20 50 26 104 2 142-14 22-30 8-24-24 6-36 22-72 22-118"/>
+          <path data-ruta="tierrabomba" d="M446 152c8 48-14 84-36 100-8 6-16 2-18-8"/>
+          <path data-ruta="baru" d="M446 152c14 56 4 110-24 150-14 20-30 42-48 62-16 30-30 70-40 104-6 22-6 40-4 58"/>
+          <path data-ruta="rosario" d="M446 152c14 56 4 110-24 150-14 20-30 42-48 62-44 50-98 110-140 186-8 18-18 40-30 58"/>
+          <path data-ruta="palma" d="M446 152c14 56 4 110-24 150-14 20-30 42-48 62-44 50-98 110-140 186-30 50-80 100-170 152"/>
+          <path data-ruta="totumo" class="por-tierra" d="M472 118c30-30 60-56 112-98"/>
+          <path data-ruta="aviario" class="por-tierra" d="M478 200c14 70 10 150-24 252"/>
+        </g>
+
+        <g class="muelle" transform="translate(446 152)" aria-hidden="true">
+          <circle r="7"/><path d="M0-4v9M-4 1a4 4 0 0 0 8 0M-3-3h6"/>
+          <text x="-14" y="26" text-anchor="end">Muelle La Bodeguita</text>
+        </g>
+        <path id="lancha" class="lancha" d="M-9 -3L7 -3 11 0 7 3-9 3z" aria-hidden="true"/>
+
+        <g id="pines"></g>
+      </svg>
+      <figure class="cartela" aria-live="polite">
+        <img id="cartela-foto" src="img/rosario.webp" alt="" width="320" height="400">
+        <figcaption id="cartela-texto">Islas del Rosario</figcaption>
+      </figure>
+      <p class="carta-pie">Rutas ilustrativas, no para navegación.</p>
+    </figure>
+  </section>
+
+  <section id="rutas" class="rutas" aria-labelledby="rutas-titulo">
+    <div class="seccion-cabeza">
+      <h2 id="rutas-titulo">Los tours que hacemos</h2>
+      <p>Los mismos lugares que ves en nuestro Instagram. Pide precio y horario por WhatsApp: te lo confirmamos según la fecha y el grupo.</p>
+    </div>
+    <div id="catalogo"></div>
+  </section>
+
+  <section id="como" class="como" aria-labelledby="como-titulo">
+    <div class="quien">
+      <img src="img/logo.webp" alt="Logo de Mercedes Tour Cartagena con el número RNT 260521" width="220" height="220" loading="lazy">
+      <div>
+        <h2 id="como-titulo">Detrás de cada salida está Mercedes</h2>
+        <blockquote>“Somos una agencia que su objetivo principal es prestar un buen servicio y ser la responsable de que los clientes vivan experiencias maravillosas.”</blockquote>
+        <p class="firma">Mercedes Castilla Mallarino · Registro Nacional de Turismo <strong>RNT 260521</strong></p>
+      </div>
+    </div>
+    <ol class="estaciones">
+      <li><h3>Nos escribes</h3><p>Desde esta página, con tour, fecha y número de personas.</p></li>
+      <li><h3>Te confirmamos</h3><p>Precio, cupo, hora y punto de salida para tu fecha.</p></li>
+      <li><h3>Apartas tu cupo</h3><p>Te indicamos cómo pagar. <span class="pendiente">Medios de pago por confirmar.</span></p></li>
+      <li><h3>Zarpas</h3><p>Llegas al punto de encuentro y nosotros nos encargamos del resto.</p></li>
+    </ol>
+  </section>
+
+  <section class="momentos" aria-labelledby="momentos-titulo">
+    <div class="seccion-cabeza">
+      <h2 id="momentos-titulo">Así se ven nuestros días</h2>
+      <p>Fotos de nuestros clientes y salidas, tomadas de @mercedestours_cartagena.</p>
+    </div>
+    <ul class="tira">
+      <li><img src="img/noche-blanca.webp" alt="Clienta de blanco en la cubierta del barco frente a los edificios de Bocagrande de noche" loading="lazy" width="640" height="1138"><span>Noche Blanca</span></li>
+      <li><img src="img/rosario.webp" alt="Clienta en el agua turquesa frente a una cabaña sobre el mar" loading="lazy" width="1013" height="1350"><span>Islas del Rosario</span></li>
+      <li><img src="img/totumo.webp" alt="Clienta en el borde del Volcán del Totumo con la ciénaga al fondo" loading="lazy" width="640" height="1138"><span>Volcán del Totumo</span></li>
+      <li><img src="img/isla-palma.webp" alt="Playa de arena blanca en Isla Palma con kayaks y sombrillas" loading="lazy" width="640" height="1138"><span>Isla Palma</span></li>
+      <li><img src="img/tres-islas.webp" alt="Cliente sonriendo en la piscina de un club de playa" loading="lazy" width="640" height="1138"><span>3 islas privadas</span></li>
+      <li><img src="img/palmarito.webp" alt="Muelle con luces colgantes y la ciudad al fondo" loading="lazy" width="640" height="1136"><span>Palmarito Beach</span></li>
+    </ul>
+    <div class="resenas-pendiente">
+      <h3>Reseñas de clientes</h3>
+      <p>Aquí irán opiniones reales de clientes, con su permiso (capturas de WhatsApp o Google). <span class="pendiente">Pendiente: Mercedes las envía.</span></p>
+    </div>
+  </section>
+
+  <section id="preguntas" class="preguntas" aria-labelledby="preguntas-titulo">
+    <h2 id="preguntas-titulo">Preguntas antes de zarpar</h2>
+    <details open>
+      <summary>¿Cómo reservo?</summary>
+      <p>Elige el tour, la fecha y cuántas personas van, y toca “Consultar por WhatsApp”. Se abre el chat con el mensaje escrito; solo lo envías y te respondemos con precio y cupo.</p>
+    </details>
+    <details>
+      <summary>¿Qué incluye cada tour y cuánto cuesta?</summary>
+      <p>Depende del tour y la temporada. Te enviamos el detalle por WhatsApp. <span class="pendiente">Precios y lo que incluye cada tour: por confirmar con Mercedes.</span></p>
+    </details>
+    <details>
+      <summary>¿Qué pasa si hay mal tiempo?</summary>
+      <p>Las salidas en lancha dependen del permiso de la Capitanía de Puerto. Si se suspenden, te avisamos y buscamos otra fecha contigo. <span class="pendiente">Política de cambios y devoluciones: por confirmar.</span></p>
+    </details>
+    <details>
+      <summary>¿Qué llevo?</summary>
+      <p>Traje de baño, bloqueador, gafas de sol, toalla, agua y tu documento de identidad. Para el Totumo, ropa que se pueda ensuciar.</p>
+    </details>
+    <details>
+      <summary>¿Están registrados como agencia?</summary>
+      <p>Sí. Nuestro número de Registro Nacional de Turismo es <strong>RNT 260521</strong>.</p>
+    </details>
+    <details>
+      <summary>Temporada alta</summary>
+      <p>En diciembre, enero y Semana Santa los cupos se llenan antes. Si ya tienes fecha, escríbenos con tiempo.</p>
+    </details>
+  </section>
+
+  <section class="cierre">
+    <h2>¿Ya sabes a qué isla vas?</h2>
+    <a class="btn btn-zarpe" href="#planificador">Armar mi consulta</a>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie-marca">
+    <img src="img/logo.webp" alt="" width="56" height="56" loading="lazy">
+    <p><strong>Mercedes Tour Cartagena</strong><br>Cartagena de Indias, Colombia · RNT 260521</p>
+  </div>
+  <ul class="pie-enlaces">
+    <li><a href="#" data-wa>WhatsApp 305 937 5352</a></li>
+    <li><a href="https://www.instagram.com/mercedestours_cartagena/" rel="noopener" target="_blank">Instagram @mercedestours_cartagena</a></li>
+  </ul>
+  <p class="ley">La explotación y el abuso sexual de menores de edad en Colombia son sancionados con pena privativa de la libertad, de acuerdo con la Ley 679 de 2001 y la Ley 1336 de 2009.</p>
+  <p class="credito">Desarrollado por <a href="https://wa.me/573232231834" rel="noopener" target="_blank">David Caro</a></p>
+</footer>
+
+<a class="wa-fija" href="#" data-wa aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.6-2.2-1.1-1 .9a5 5 0 0 1-2.7-2.7l.9-1-1.1-2.2z"/></svg>
+  <span>Escríbenos por WhatsApp</span>
+</a>
+
+<script src="app.js"></script>
+</body>
+</html>
