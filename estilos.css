@@ -161,9 +161,9 @@ input[aria-invalid="true"] { border-color: var(--magenta); }
 .rotulos text { fill: var(--tinta); }
 .agua { font-style: italic; font-size: 17px; font-weight: 500; fill: var(--tinta-2) !important; letter-spacing: 0.04em; }
 .agua.grande { font-size: 30px; letter-spacing: 0.12em; }
-.agua.chico, .tierra-rot.chico { font-size: 11px; }
+.agua.chico, .tierra-rot.chico { font-size: 13px; }
 .tierra-rot { font-weight: 800; font-stretch: 70%; font-size: 17px; letter-spacing: 0.14em; }
-.sondeo { font-size: 11px; font-style: italic; fill: var(--tinta-2) !important; opacity: 0.55; }
+.sondeo { font-size: 13px; font-style: italic; fill: #5a6f88 !important; }
 .rosa circle { fill: none; stroke: var(--tinta); stroke-width: 1; opacity: 0.5; }
 .rosa path { fill: var(--mar); stroke: var(--tinta); stroke-width: 1; }
 .rosa .relleno { fill: var(--magenta); stroke: none; }
